@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'PureViewCamera.zip'
+      - 'PureViewCamera-HandTracking.zip'
       - '.github/workflows/apk.yml'
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
           gradle-version: '8.13'
 
       - name: Extrair projeto
-        run: unzip -q PureViewCamera.zip
+        run: unzip -q PureViewCamera-HandTracking.zip
 
       - name: Compilar APK
         working-directory: PureViewCamera
@@ -34,4 +34,5 @@ jobs:
         with:
           name: teste-apk
           path: PureViewCamera/app/build/outputs/apk/debug/app-debug.apk
+
           
